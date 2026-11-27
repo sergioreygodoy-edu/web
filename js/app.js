@@ -7,9 +7,12 @@
   const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 
   // Theme (persisted)
-  $("#themeBtn").addEventListener("click", () => {
+  const tb = $("#themeBtn");
+  const sync = () => tb.setAttribute("aria-checked", root.dataset.theme === "dark");
+  sync();
+  tb.addEventListener("click", () => {
     const next = root.dataset.theme === "dark" ? "light" : "dark";
-    root.dataset.theme = next;
+    root.dataset.theme = next; sync();
     try { localStorage.setItem("theme", next); } catch (e) {}
   });
 
@@ -21,6 +24,7 @@
   links.addEventListener("click", e => { if (e.target.closest("a")) { links.classList.remove("open"); menuBtn.setAttribute("aria-expanded", "false"); } });
   $("#yr").textContent = new Date().getFullYear();
 
+  if ($("#materialsGrid")) {
   // Materials: search + filters (OR inside a group, AND across groups)
   const DIMS = [["schoolYears", "School year"], ["topics", "Topic"], ["grammar", "Grammar & activity focus"]];
   const YEAR_ORDER = ["1º ESO", "2º ESO", "3º ESO", "4º ESO", "1º Bachillerato", "2º Bachillerato"];
@@ -61,10 +65,17 @@
     renderMaterials();
   });
 
+  renderMaterials();
+  }
+
+  if ($("#toolsGrid")) {
   // Tools
   $("#toolsGrid").innerHTML = TOOLS_DATA.map(t => `<article class="card"><span class="tag ${t.origin === "Built by Me" ? "badge--built" : ""}" style="align-self:flex-start">${esc(t.origin)}</span>
     <h3>${esc(t.name)}</h3><p>${esc(t.description)}</p><a class="btn" href="${esc(t.url)}" target="_blank" rel="noopener">Visit tool ↗</a></article>`).join("");
 
+  }
+
+  if ($("#writingsList")) {
   // Writings
   let cat = "All";
   function renderWritings() {
@@ -79,7 +90,8 @@
     renderWritings();
   }));
 
-  renderMaterials(); renderWritings();
+  renderWritings();
+  }
 
   // Scroll reveal (single observer, honours reduced motion)
   const els = $$(".reveal");

@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Teaching materials · Sergio Rey-Godoy</title>
+<meta name="description" content="Search and filter English teaching resources by school year, topic and grammar or activity focus.">
+<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body data-page="materials.html">
+<div id="site-header"></div>
+<main>
+<section class="wrap page reveal">
+  <h1 class="ptitle">Teaching materials</h1>
+  <p class="intro">Find a resource by school year, topic or grammar and activity focus. Combine filters to narrow it down.</p>
+  <div class="search"><label for="q" class="sr">Search materials</label>
+    <input id="q" type="search" placeholder="Search title, description, format or tags" autocomplete="off"></div>
+  <div id="filters"></div>
+  <div class="status" aria-live="polite"><span id="count"></span><span id="active"></span>
+    <button class="btn btn--ghost" id="reset" type="button">Reset filters</button></div>
+  <div class="grid" id="materialsGrid"></div>
+</section>
+</main>
+<div id="site-footer"></div>
+<script src="js/data-materials.js"></script>
+<script src="js/layout.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
