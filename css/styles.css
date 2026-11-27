@@ -28,6 +28,11 @@ a{color:var(--accent)}a:hover{color:var(--accent-h)}
 .hero{padding:var(--s4) 0 var(--s3)}.hero .meta{color:var(--accent)}
 .lede{font-size:1.2rem;max-width:60ch;color:var(--muted)}
 .pills{display:flex;flex-wrap:wrap;gap:.75rem;margin-top:var(--s3)}
+.social{list-style:none;display:flex;flex-wrap:wrap;gap:.5rem 1.25rem;padding:0;margin:var(--s3) 0 0}
+.social a{display:inline-flex;align-items:center;gap:.5rem;min-height:44px;color:var(--text);text-decoration:none;font-weight:500;transition:color .2s}
+.social a:hover{color:var(--accent)}
+.ico{display:inline-grid;place-items:center;width:30px;height:30px;border:1px solid var(--border);border-radius:var(--r);font:500 .7rem 'JetBrains Mono',monospace;color:var(--accent);background:var(--surface)}
+.social a:hover .ico{border-color:var(--accent)}
 .sec{padding:var(--s4) 0 0}
 .search input,.foot input,.foot select,.foot textarea{width:100%;min-height:44px;padding:.65rem .9rem;background:var(--surface);color:var(--text);border:1px solid var(--border);border-radius:var(--r);font:inherit;transition:border-color .2s}
 .search input:hover,.foot input:hover,.foot select:hover,.foot textarea:hover{border-color:var(--accent)}
