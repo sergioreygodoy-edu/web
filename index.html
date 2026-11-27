@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sergio Rey-Godoy · English teacher, Málaga</title>
+<meta name="description" content="Teaching materials, AI-powered tools and writings by Sergio Rey-Godoy, English secondary teacher in Málaga, Spain.">
+<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+<a class="skip" href="#materials">Skip to materials</a>
+<header class="nav">
+  <div class="wrap nav__in">
+    <a class="brand" href="#about">Sergio Rey-Godoy</a>
+    <button class="btn btn--ghost menu-btn" id="menuBtn" aria-expanded="false" aria-controls="navLinks">Menu</button>
+    <nav class="nav__links" id="navLinks" aria-label="Main">
+      <a href="#about">About</a><a href="#materials">Materials</a><a href="#tools">Tools</a>
+      <a href="#writings">Writings</a><a href="#oposiciones">Oposiciones</a><a href="#contact">Contact</a>
+    </nav>
+    <button class="btn btn--ghost" id="themeBtn" aria-label="Switch colour theme">Light / Dark</button>
+  </div>
+</header>
+
+<main>
+<section id="about" class="hero wrap">
+  <p class="meta">English Secondary Teacher · Málaga, Spain</p>
+  <h1>Classroom pedagogy, rebuilt with AI and educational technology.</h1>
+  <p class="lede">I’m Sergio Rey-Godoy. I teach English in secondary school and create resources, tools and writing that other teachers can pick up and use on Monday morning.</p>
+  <div class="pills">
+    <a class="btn btn--accent" href="#materials">Browse materials</a>
+    <a class="btn" href="#tools">See teaching tools</a>
+  </div>
+</section>
+
+<section id="materials" class="wrap sec reveal">
+  <h2>Teaching materials</h2>
+  <p class="intro">Find a resource by school year, topic or grammar point. Combine filters to narrow it down.</p>
+  <div class="search"><label for="q" class="sr">Search materials</label>
+    <input id="q" type="search" placeholder="Search title, summary or tags" autocomplete="off"></div>
+  <div id="filters"></div>
+  <div class="status" aria-live="polite"><span id="count"></span><span id="active"></span>
+    <button class="btn btn--ghost" id="reset" type="button">Reset filters</button></div>
+  <div class="grid" id="materialsGrid"></div>
+</section>
+
+<section id="tools" class="wrap sec reveal">
+  <h2>Teaching tools</h2>
+  <p class="intro">Tools I build or rely on to plan lessons, grade faster and keep students engaged.</p>
+  <div class="grid" id="toolsGrid"></div>
+</section>
+
+<section id="writings" class="wrap sec reveal">
+  <h2>Writings and research</h2>
+  <div class="filters" role="group" aria-label="Writing category">
+    <button class="pill" data-cat="All" aria-pressed="true">All</button>
+    <button class="pill" data-cat="Academic Papers" aria-pressed="false">Academic Papers</button>
+    <button class="pill" data-cat="Essays & Reports" aria-pressed="false">Essays &amp; Reports</button>
+  </div>
+  <div class="list" id="writingsList"></div>
+</section>
+
+<section id="oposiciones" class="wrap sec reveal">
+  <h2>Oposiciones: teacher exam preparation</h2>
+  <p class="intro">Preparation and mentoring for candidates sitting the public examinations for secondary English teachers in Spain (<em>Oposiciones de Inglés, Secundaria</em>).</p>
+  <div class="banner">Coming soon! 🚧👷🏗️</div>
+  <p class="intro">Interested? Check back soon or <a href="#contact">write to me using the form below</a>.</p>
+</section>
+</main>
+
+<footer id="contact" class="foot">
+  <div class="wrap foot__in">
+    <div>
+      <h2>Get in touch</h2>
+      <p class="muted">Questions about a resource, a collaboration, or the oposiciones programme.</p>
+    </div>
+    <form action="https://formsubmit.co/sergioreygodoy@gmail.com" method="POST">
+      <input type="hidden" name="_cc" value="sreygod509@g.educaand.es">
+      <input type="hidden" name="_subject" value="New message from your website">
+      <input type="text" name="_honey" class="sr" tabindex="-1" autocomplete="off">
+      <label>Name<input name="name" required autocomplete="name"></label>
+      <label>Email<input name="email" type="email" required autocomplete="email"></label>
+      <label>Inquiry type
+        <select name="inquiry"><option>Resource Question</option><option>Collaboration</option><option>Oposiciones Interest</option><option>General</option></select></label>
+      <label>Message<textarea name="message" rows="4" required></textarea></label>
+      <button class="btn btn--accent" type="submit">Send message</button>
+    </form>
+  </div>
+  <div class="wrap colophon">
+    <span>© <span id="yr"></span> Sergio Rey-Godoy</span>
+    <a href="mailto:sergioreygodoy@gmail.com">sergioreygodoy@gmail.com</a>
+    <a href="mailto:sreygod509@g.educaand.es">sreygod509@g.educaand.es</a>
+  </div>
+</footer>
+
+<script src="js/data-materials.js"></script>
+<script src="js/data-tools.js"></script>
+<script src="js/data-writings.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
