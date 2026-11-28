@@ -16,13 +16,6 @@
     try { localStorage.setItem("theme", next); } catch (e) {}
   });
 
-  // Hero gradient: light follows the pointer
-  const hp = $(".hero__panel");
-  if (hp) hp.addEventListener("pointermove", e => {
-    const r = hp.getBoundingClientRect();
-    hp.style.setProperty("--mx", (e.clientX - r.left) + "px");
-    hp.style.setProperty("--my", (e.clientY - r.top) + "px");
-  });
   $("#yr").textContent = new Date().getFullYear();
 
   if ($("#materialsGrid")) {
@@ -111,12 +104,14 @@
   renderWritings();
   }
 
-  // Scroll reveal (single observer, honours reduced motion)
-  const els = $$(".reveal");
+  // Scroll reveal: CSS keyframes (they always finish) + one IntersectionObserver
+  const els = $$(".reveal"), show = e => e.classList.add("in");
   if (!("IntersectionObserver" in window) || matchMedia("(prefers-reduced-motion: reduce)").matches) {
-    els.forEach(e => e.classList.add("in"));
+    els.forEach(show);
   } else {
-    const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { threshold: .08 });
-    els.forEach(e => io.observe(e));
+    const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { show(e.target); io.unobserve(e.target); } }), { rootMargin: "0px 0px -40px 0px" });
+    els.forEach(e => (e.getBoundingClientRect().top < innerHeight ? show(e) : io.observe(e)));
   }
+  addEventListener("pageshow", e => { if (e.persisted) els.forEach(show); });
+  window.__revealReady = true; // tells the safety net in <head> that everything worked
 })();
