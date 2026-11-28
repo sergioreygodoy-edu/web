@@ -29,5 +29,25 @@ const MATERIALS_DATA = [
     format: "Web App",
     description: "Wanna warm up with some in-class discussions? Find out what these odd gadgets are capable of!",
     url: "https://sergioreygodoy-edu.github.io/warmerthings/"
+  },
+  {
+    id: "the-scribes-lair",
+    title: "The Scribe's Lair",
+    schoolYears: ["3º ESO", "4º ESO", "1º Bachillerato", "2º Bachillerato"],
+    topics: ["Writing"],
+    grammar: ["Training"],
+    format: "Web App",
+    description: "Explore the scribe's lair and find some challenges for your writing. How far will you go?",
+    url: "https://sergioreygodoy-edu.github.io/thewriterslair/"
+  },
+  {
+    id: "selectividad-word-finder",
+    title: "PAU Vocabulary Trainer",
+    schoolYears: ["1º Bachillerato", "2º Bachillerato"],
+    topics: ["Vocabulary"],
+    grammar: ["Training"],
+    format: "Web App",
+    description: "Finding words within a text may be hard. Use real EBAU texts with interactive exercises.",
+    url: "https://sergioreygodoy-edu.github.io/wordfindertrainer/"
   }
 ];
