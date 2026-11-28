@@ -16,12 +16,13 @@
     try { localStorage.setItem("theme", next); } catch (e) {}
   });
 
-  // Mobile menu
-  const menuBtn = $("#menuBtn"), links = $("#navLinks");
-  menuBtn.addEventListener("click", () => {
-    menuBtn.setAttribute("aria-expanded", links.classList.toggle("open"));
+  // Hero gradient: light follows the pointer
+  const hp = $(".hero__panel");
+  if (hp) hp.addEventListener("pointermove", e => {
+    const r = hp.getBoundingClientRect();
+    hp.style.setProperty("--mx", (e.clientX - r.left) + "px");
+    hp.style.setProperty("--my", (e.clientY - r.top) + "px");
   });
-  links.addEventListener("click", e => { if (e.target.closest("a")) { links.classList.remove("open"); menuBtn.setAttribute("aria-expanded", "false"); } });
   $("#yr").textContent = new Date().getFullYear();
 
   if ($("#materialsGrid")) {
@@ -69,9 +70,26 @@
   }
 
   if ($("#toolsGrid")) {
-  // Tools
-  $("#toolsGrid").innerHTML = TOOLS_DATA.map(t => `<article class="card"><span class="tag ${t.origin === "Built by Me" ? "badge--built" : ""}" style="align-self:flex-start">${esc(t.origin)}</span>
-    <h3>${esc(t.name)}</h3><p>${esc(t.description)}</p><a class="btn" href="${esc(t.url)}" target="_blank" rel="noopener">Visit tool ↗</a></article>`).join("");
+  // Tools: category filter (nothing selected = show all)
+  const CATS = ["Tools I use", "Tools I've developed"], toolSel = new Set();
+  $("#toolFilters").innerHTML = CATS.map(c => `<button type="button" class="pill" data-cat="${esc(c)}" aria-pressed="false">${esc(c)}</button>`).join("");
+  function renderTools() {
+    const res = TOOLS_DATA.filter(t => !toolSel.size || toolSel.has(t.origin));
+    $("#toolsGrid").innerHTML = res.length ? res.map(t => `<article class="card"><span class="tag ${t.origin === CATS[1] ? "badge--built" : ""}" style="align-self:flex-start">${esc(t.origin)}</span>
+      <h3>${esc(t.name)}</h3><p>${esc(t.description)}</p><a class="btn" href="${esc(t.url)}" target="_blank" rel="noopener">Visit tool ↗</a></article>`).join("") : `<p class="empty">No tools in this category yet.</p>`;
+    $("#toolCount").textContent = `Showing ${res.length} of ${TOOLS_DATA.length} tools`;
+    $("#toolReset").disabled = !toolSel.size;
+  }
+  $("#toolFilters").addEventListener("click", e => {
+    const b = e.target.closest(".pill"); if (!b) return;
+    const on = !toolSel.has(b.dataset.cat);
+    on ? toolSel.add(b.dataset.cat) : toolSel.delete(b.dataset.cat);
+    b.setAttribute("aria-pressed", on); renderTools();
+  });
+  $("#toolReset").addEventListener("click", () => {
+    toolSel.clear(); $$("#toolFilters .pill").forEach(b => b.setAttribute("aria-pressed", "false")); renderTools();
+  });
+  renderTools();
 
   }
 
